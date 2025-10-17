@@ -36,3 +36,15 @@ variable "common_tags" {
   description = "Common tags to apply to all resources"
   type        = map(string)
 }
+
+variable "admin_cidr_blocks" {
+  description = "CIDR blocks allowed for admin access (SSH to bastion)"
+  type        = list(string)
+  default     = [] # Must be explicitly set for security
+}
+
+variable "sftp_allowed_cidrs" {
+  description = "CIDR blocks allowed for SFTP access"
+  type        = list(string)
+  default     = [] # Must be explicitly set for security
+}

@@ -235,7 +235,7 @@ resource "aws_security_group" "bastion" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # Restrict this to your IP ranges
+    cidr_blocks = var.admin_cidr_blocks # Restrict to admin IP ranges
   }
 
   egress {
@@ -267,7 +267,7 @@ resource "aws_security_group" "transfer" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # Restrict this to your IP ranges
+    cidr_blocks = var.sftp_allowed_cidrs # Restrict to known SFTP client networks
   }
 
   egress {

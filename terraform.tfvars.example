@@ -43,3 +43,15 @@ efs_provisioned_throughput  = 500
 #     home_dir   = "/data/analyst1"
 #   }
 # ]
+
+# Security Access Control - REQUIRED
+# Replace with your actual office/VPN IP ranges
+admin_cidr_blocks = [
+  "203.0.113.0/24",    # Example: Office network
+  "198.51.100.0/24"    # Example: VPN network
+]
+
+sftp_allowed_cidrs = [
+  "203.0.113.0/24",    # Example: Office network
+  "198.51.100.0/24"    # Example: Partner network
+]

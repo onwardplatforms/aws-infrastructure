@@ -48,6 +48,9 @@ module "security" {
   enable_guardduty       = var.enable_guardduty
   enable_shield_advanced = var.enable_shield_advanced
 
+  admin_cidr_blocks  = var.admin_cidr_blocks
+  sftp_allowed_cidrs = var.sftp_allowed_cidrs
+
   name_prefix = local.name_prefix
   common_tags = local.common_tags
 

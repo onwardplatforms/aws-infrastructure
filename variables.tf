@@ -146,3 +146,26 @@ variable "sftp_users" {
   }))
   default = []
 }
+
+# Security Access Control
+variable "admin_cidr_blocks" {
+  description = "CIDR blocks allowed for admin access (SSH to bastion). Example: ['203.0.113.0/24', '198.51.100.0/24']"
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(var.admin_cidr_blocks) > 0
+    error_message = "Admin CIDR blocks must be explicitly specified for security. Never use 0.0.0.0/0."
+  }
+}
+
+variable "sftp_allowed_cidrs" {
+  description = "CIDR blocks allowed for SFTP access. Example: ['203.0.113.0/24', '198.51.100.0/24']"
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length(var.sftp_allowed_cidrs) > 0
+    error_message = "SFTP allowed CIDR blocks must be explicitly specified for security. Never use 0.0.0.0/0."
+  }
+}
