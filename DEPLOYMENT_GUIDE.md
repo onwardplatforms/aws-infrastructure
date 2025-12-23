@@ -45,6 +45,9 @@ desired_capacity = 2
 ### 2. Initialize and Deploy
 
 ```bash
+# Verify AWS credentials are configured
+aws sts get-caller-identity
+
 # Initialize Terraform
 terraform init
 
