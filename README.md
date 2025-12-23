@@ -2,6 +2,8 @@
 
 This Terraform project creates a comprehensive, production-ready analytics platform on AWS based on the provided architecture diagram. The infrastructure includes R/Shiny applications, RStudio servers, data storage, and supporting services.
 
+> **Note**: This branch (test-ui) includes experimental UI improvements and testing features.
+
 ## Architecture Overview
 
 The infrastructure includes:
