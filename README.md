@@ -6,6 +6,8 @@ This Terraform project creates a comprehensive, production-ready analytics platf
 
 ## Architecture Overview
 
+**Status**: Production-ready with ongoing UI enhancements.
+
 The infrastructure includes:
 
 - **Multi-AZ VPC** with public and private subnets
